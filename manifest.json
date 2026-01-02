@@ -1,9 +1,9 @@
 {
-  "package": "anki_deepseek_grader",
-  "name": "DeepSeek Answer Grader",
-  "version": "1.0.0",
-  "author": "Your Name",
-  "homepage": "https://github.com/yourusername/anki-deepseek-grader",
+  "package": "anki_ai_grader",
+  "name": "AI Grader",
+  "version": "2.0.0",
+  "author": "DrColosso42",
+  "homepage": "https://github.com/DrColosso42/anki-ai-review",
   "conflicts": [],
   "min_point_version": 45,
   "max_point_version": 231

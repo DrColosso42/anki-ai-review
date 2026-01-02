@@ -1,14 +1,15 @@
-# Anki DeepSeek Grader
+# Anki AI Grader
 
-AI-powered answer evaluation addon for Anki using DeepSeek API. Type your answer, get instant AI feedback, and grade yourself more accurately.
+AI-powered answer evaluation addon for Anki. Type your answer, get instant AI feedback, and grade yourself more accurately.
 
 ## Features
 
-- **Integrated UI** - Answer box appears directly below each question during review
+- **Multiple AI Providers** - DeepSeek, OpenAI, or local Ollama
 - **Smart Grading** - AI evaluates based on question type (conceptual, definition, procedural)
 - **Focus on Understanding** - Accepts paraphrasing, doesn't require word-for-word memorization
-- **Instant Feedback** - See correct answer, AI evaluation, and suggested grade
-- **Configurable** - Custom prompts, language settings, API configuration
+- **Multilingual** - Interface and feedback in English or Serbian
+- **Theme Support** - Light, dark, or auto (follows Anki theme)
+- **Fully Configurable** - Custom prompts, API settings, UI options
 
 ## Screenshots
 
@@ -20,10 +21,10 @@ During review, you'll see:
 │  ┌─────────────────────────────────┐│
 │  │ Your answer here...             ││
 │  └─────────────────────────────────┘│
-│  [Evaluate with DeepSeek]           │
+│  [Evaluate]                         │
 │                                     │
 │  Correct Answer: ...                │
-│  AI Evaluation: ...                 │
+│  AI Feedback: ...                   │
 │                                     │
 │  [Again] [Hard] [Good✓] [Easy]      │
 └─────────────────────────────────────┘
@@ -48,141 +49,163 @@ During review, you'll see:
    - **macOS:** `~/Library/Application Support/Anki2/addons21/`
    - **Linux:** `~/.local/share/Anki2/addons21/`
 
-2. Create a new folder named `anki_deepseek_grader`
+2. Create a new folder named `anki_ai_grader`
 
-3. Download and copy these files into the folder:
-   - `__init__.py`
-   - `config.json`
-   - `manifest.json`
+3. Copy all files and folders into it:
+   ```
+   anki_ai_grader/
+   ├── __init__.py
+   ├── config.py
+   ├── config.json
+   ├── manifest.json
+   ├── api/
+   │   ├── __init__.py
+   │   └── base.py
+   ├── ui/
+   │   ├── __init__.py
+   │   ├── grader.py
+   │   ├── settings.py
+   │   └── themes.py
+   └── i18n/
+       └── __init__.py
+   ```
 
 4. Restart Anki
-
-5. Configure your API key (see Configuration section)
 
 ### Method 3: Clone from GitHub
 
 ```bash
-# Navigate to Anki addons folder
 cd ~/.local/share/Anki2/addons21/  # Linux
-# cd ~/Library/Application\ Support/Anki2/addons21/  # macOS
-# cd %APPDATA%\Anki2\addons21\  # Windows
-
-# Clone the repository
-git clone https://github.com/DrColosso42/anki-ai-review.git anki_deepseek_grader
-
-# Restart Anki and configure API key
+git clone https://github.com/DrColosso42/anki-ai-review.git anki_ai_grader
 ```
 
 ## Configuration
 
-### 1. Get DeepSeek API Key
+### 1. Get an API Key
 
-1. Go to [DeepSeek Platform](https://platform.deepseek.com/)
-2. Sign up / Log in
-3. Navigate to API Keys section
-4. Create a new API key
-5. Copy the key (starts with `sk-`)
+Choose your provider:
+
+| Provider | Get API Key | Cost |
+|----------|-------------|------|
+| **DeepSeek** | [platform.deepseek.com](https://platform.deepseek.com/) | ~$0.0001/eval |
+| **OpenAI** | [platform.openai.com](https://platform.openai.com/) | ~$0.001/eval |
+| **Ollama** | Free (local) | Free |
 
 ### 2. Configure the Addon
 
-1. In Anki, go to **Tools → DeepSeek Grader Settings**
-2. Paste your API key
-3. (Optional) Adjust language and prompt settings
-4. Click Save
+1. In Anki, go to **Tools → AI Grader Settings**
+2. Select your provider
+3. Enter your API key (not needed for Ollama)
+4. Adjust other settings as desired
+5. Click Save
 
-### API Costs
+## Settings Overview
 
-DeepSeek API is very affordable:
-- ~$0.14 per 1M input tokens
-- ~$0.28 per 1M output tokens
+### General Tab
+- **Provider** - DeepSeek, OpenAI, or Ollama
+- **Language** - Interface language (English, Serbian)
+- **Theme** - Light, Dark, or Auto
+- **Auto-focus** - Focus input field automatically
+- **Show correct answer** - Display correct answer after evaluation
+- **Highlight suggested** - Highlight AI's suggested grade
 
-Typical evaluation uses ~300-500 tokens, so **cost is ~$0.0001 per evaluation** (practically free).
+### API Tab
+- **API Key** - Your provider's API key
+- **Base URL** - Custom endpoint (optional)
+- **Model** - Specific model to use (optional)
+- **Test Connection** - Verify your setup works
 
-## Usage
+### Prompt Tab
+- **Prompt Template** - Customize how AI evaluates answers
+- Variables: `{correct_answer}`, `{user_answer}`, `{language}`
 
-1. Start reviewing cards normally (**Study** button)
-2. Read the question
-3. Type your answer in the text box below the question
-4. Click **"Evaluate with DeepSeek"** (or press Enter)
-5. Review the AI feedback:
-   - See the correct answer
-   - Read the AI's evaluation
-   - Note the suggested grade (highlighted in green)
-6. Click one of the grade buttons (Again/Hard/Good/Easy)
-7. Continue to the next card
+### Advanced Tab
+- **Temperature** - AI creativity (0.0-2.0, lower = more consistent)
+- **Max Tokens** - Response length limit
+- **Timeout** - API request timeout in seconds
+- **Debug** - Enable console logging
+
+## Using Local AI with Ollama
+
+1. Install [Ollama](https://ollama.ai)
+2. Pull a model: `ollama pull llama3.2`
+3. In settings, select "Ollama (Local)" as provider
+4. No API key needed
 
 ## How Grading Works
 
-The AI first identifies the question type:
+The AI identifies question types:
 
-| Type | What AI Looks For |
-|------|-------------------|
-| **Conceptual** | Understanding of concepts, accepts paraphrasing |
-| **Definition/Theorem** | Key terms must be correct, exact wording not required |
+| Type | Evaluation Focus |
+|------|------------------|
+| **Conceptual** | Understanding, accepts paraphrasing |
+| **Definition** | Key terms accuracy |
 | **Procedural** | Correct steps and order |
 | **Enumeration** | Key elements mentioned |
 
-Grading criteria:
-- **Easy** - Shows understanding, core concept is correct
+Grades:
+- **Easy** - Core concept correct, shows understanding
 - **Good** - Understands but missed minor details
-- **Hard** - Knows the topic but significant gaps
+- **Hard** - Knows topic but significant gaps
 - **Again** - Doesn't understand or completely wrong
-
-## Customization
-
-### Custom Prompt
-
-You can customize the evaluation prompt in **Tools → DeepSeek Grader Settings**.
-
-Available variables:
-- `{correct_answer}` - The answer from the card
-- `{user_answer}` - Your typed answer
-- `{language}` - Response language
-
-### Change Language
-
-Default language is Serbian. Change it in settings to get feedback in your preferred language (English, German, Spanish, etc.)
 
 ## Troubleshooting
 
 ### "API key not configured"
-Go to Tools → DeepSeek Grader Settings and enter your API key.
+Go to Tools → AI Grader Settings and enter your API key.
 
-### Evaluation is slow
-DeepSeek API typically responds in 1-3 seconds. If slower:
+### Slow responses
 - Check your internet connection
-- DeepSeek servers might be under heavy load
+- Try reducing max_tokens
+- If using Ollama, ensure it's running
 
-### Grade buttons don't work
-Make sure you're using Anki 2.1.45 or newer. Restart Anki after installation.
-
-### Text box doesn't appear
+### UI doesn't appear
 - Restart Anki
-- Check Tools → Add-ons to verify the addon is enabled
-- Check for conflicts with other addons
+- Check Tools → Add-ons for errors
+- Enable debug mode in settings
+
+### Wrong theme colors
+Change theme from "auto" to "light" or "dark" explicitly.
 
 ## Development
 
-### Building the .ankiaddon package
+### Project Structure
+```
+anki_ai_grader/
+├── __init__.py      # Entry point, hooks
+├── config.py        # Configuration management
+├── config.json      # Default settings
+├── manifest.json    # Anki metadata
+├── api/
+│   ├── __init__.py
+│   └── base.py      # API provider abstraction
+├── ui/
+│   ├── __init__.py
+│   ├── grader.py    # Card UI injection
+│   ├── settings.py  # Settings dialog
+│   └── themes.py    # Theme definitions
+└── i18n/
+    └── __init__.py  # Translations
+```
+
+### Building .ankiaddon
 
 ```bash
-cd anki-deepseek-grader
-zip -r ../anki_deepseek_grader.ankiaddon __init__.py config.json manifest.json
+cd anki-ai-review
+zip -r ../anki_ai_grader.ankiaddon __init__.py config.py config.json manifest.json api/ ui/ i18n/
 ```
 
-### Project Structure
+### Adding a New Language
 
-```
-anki-deepseek-grader/
-├── __init__.py      # Main addon code
-├── config.json      # Default configuration
-├── manifest.json    # Anki addon metadata
-└── README.md        # This file
-```
+Edit `i18n/__init__.py` and add translations to the `TRANSLATIONS` dict.
+
+### Adding a New Provider
+
+All OpenAI-compatible APIs work automatically. Just use custom Base URL.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues and pull requests.
+Contributions welcome! Please open issues or pull requests.
 
 ## License
 
@@ -190,5 +213,5 @@ MIT License - feel free to use, modify, and distribute.
 
 ## Credits
 
-- [DeepSeek](https://deepseek.com/) for the AI API
-- [Anki](https://apps.ankiweb.net/) for the amazing spaced repetition software
+- [DeepSeek](https://deepseek.com/), [OpenAI](https://openai.com/), [Ollama](https://ollama.ai/) for AI APIs
+- [Anki](https://apps.ankiweb.net/) for the spaced repetition platform
