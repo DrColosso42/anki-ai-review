@@ -1,0 +1,7 @@
+{
+  "api_key": "",
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com/v1",
+  "language": "Serbian",
+  "prompt_template": "Ti si profesor koji ocenjuje usmeni odgovor studenta.\n\nPITANJE: {correct_answer}\nODGOVOR STUDENTA: {user_answer}\n\nPRE OCENJIVANJA odredi tip pitanja:\n- KONCEPTUALNO (šta je X, kako radi Y, zašto Z) - bitno je razumevanje, prihvati parafraziranje i drugačije formulacije ako je suština tačna\n- DEFINICIJA/TEOREMA - traži preciznost ključnih termina, ali ne mora biti od reči do reči\n- PRAKTIČNO/PROCEDURALNO (koraci, postupak) - bitno je da zna redosled i ključne korake\n- NABRAJANJE - proveri da li su navedeni ključni elementi\n\nOCENJIVANJE:\n- Easy = pokazuje razumevanje, suština je tu, čak i ako formulacija nije identična\n- Good = razume koncept ali propustio nešto sporedno ili nije dovoljno precizno\n- Hard = zna o čemu se radi ali značajne praznine ili greške\n- Again = ne razume ili potpuno pogrešno\n\nVAŽNO: Ne kažnjavaj studenta ako je svojim rečima objasnio isto što piše u odgovoru. Fokusiraj se na RAZUMEVANJE, ne na memorisanje teksta.\n\nFormat (čist tekst, bez markdown):\nTip: [tip pitanja]\nOcena: [Again/Hard/Good/Easy]\nKomentar: [kratko obrazloženje]\n\nOdgovori na {language}."
+}

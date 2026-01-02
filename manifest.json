@@ -1,0 +1,10 @@
+{
+  "package": "anki_deepseek_grader",
+  "name": "DeepSeek Answer Grader",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "homepage": "https://github.com/yourusername/anki-deepseek-grader",
+  "conflicts": [],
+  "min_point_version": 45,
+  "max_point_version": 231
+}
